@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Day - A Day of Beautiful Promises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-light: #fff1f3;
+            --rose: #ffe4e9;
+            --rose-deep: #ffc0cb;
+            --gold: #d4af37;
+            --gold-light: #f4e4b7;
+            --wine: #722f37;
+            --cream: #fffef9;
+            --charcoal: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, var(--rose-light) 0%, var(--rose) 50%, var(--gold-light) 100%);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating hearts animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--rose-deep);
+            opacity: 0;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 25%; animation-delay: 3s; font-size: 16px; }
+        .heart:nth-child(3) { left: 40%; animation-delay: 6s; font-size: 24px; }
+        .heart:nth-child(4) { left: 60%; animation-delay: 9s; font-size: 18px; }
+        .heart:nth-child(5) { left: 75%; animation-delay: 12s; font-size: 22px; }
+        .heart:nth-child(6) { left: 90%; animation-delay: 4s; font-size: 20px; }
+
+        @keyframes float {
+            0% {
+                bottom: -10%;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 110%;
+                opacity: 0;
+                transform: translateX(30px) rotate(360deg);
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 80px 20px 100px;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        header::before {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: sparkleRotate 3s infinite ease-in-out;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: glow 2s infinite ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--wine) 0%, var(--gold) 50%, var(--wine) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+            animation: shimmer 4s infinite linear;
+        }
+
+        h1::before {
+            content: '💝';
+            position: absolute;
+            left: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6em;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        h1::after {
+            content: '💝';
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.6em;
+            animation: pulse 2s infinite ease-in-out 1s;
+        }
+
+        .header-decoration {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+
+        .header-decoration span {
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .header-decoration span:nth-child(1) { animation-delay: 0s; }
+        .header-decoration span:nth-child(2) { animation-delay: 0.2s; }
+        .header-decoration span:nth-child(3) { animation-delay: 0.4s; }
+        .header-decoration span:nth-child(4) { animation-delay: 0.6s; }
+        .header-decoration span:nth-child(5) { animation-delay: 0.8s; }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            color: var(--gold);
+            font-style: italic;
+            letter-spacing: 3px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: translateY(-50%) scale(1);
+                opacity: 0.8;
+            }
+            50% { 
+                transform: translateY(-50%) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes sparkleRotate {
+            0%, 100% { transform: translateX(-50%) rotate(0deg) scale(1); }
+            50% { transform: translateX(-50%) rotate(180deg) scale(1.2); }
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                opacity: 0.3;
+                width: 200px;
+            }
+            50% { 
+                opacity: 1;
+                width: 300px;
+            }
+        }
+
+        /* Promise cards */
+        .promises-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .promise-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(114, 47, 55, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .promise-card:nth-child(1) { animation-delay: 0.2s; }
+        .promise-card:nth-child(2) { animation-delay: 0.4s; }
+        .promise-card:nth-child(3) { animation-delay: 0.6s; }
+        .promise-card:nth-child(4) { animation-delay: 0.8s; }
+        .promise-card:nth-child(5) { animation-delay: 1s; }
+        .promise-card:nth-child(6) { animation-delay: 1.2s; }
+
+        .promise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--rose-deep));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .promise-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(114, 47, 55, 0.25);
+            border-color: var(--gold);
+        }
+
+        .promise-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .promise-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .promise-card:hover .promise-icon {
+            animation: heartbeat 0.8s ease-in-out;
+        }
+
+        .promise-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--wine);
+            margin-bottom: 15px;
+        }
+
+        .promise-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--charcoal);
+            opacity: 0.85;
+        }
+
+        /* Message section */
+        .message-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            margin: 60px 0;
+            box-shadow: 0 15px 50px rgba(114, 47, 55, 0.1);
+            animation: fadeInUp 1s ease-out 1.4s backwards;
+        }
+
+        .message-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            color: var(--wine);
+            margin-bottom: 30px;
+        }
+
+        .message-section p {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.9;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--charcoal);
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--wine), var(--gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(114, 47, 55, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(114, 47, 55, 0.4);
+        }
+
+        .cta-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--wine);
+            opacity: 0.8;
+        }
+
+        .heart-divider {
+            font-size: 1.5rem;
+            color: var(--rose-deep);
+            margin: 20px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkleAnimation 1.5s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkleAnimation {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .promises-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💝</div>
+        <div class="heart">💘</div>
+        <div class="heart">💓</div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Promise Day</h1>
+            <div class="header-decoration">
+                <span>🌹</span>
+                <span>✨</span>
+                <span>💕</span>
+                <span>✨</span>
+                <span>🌹</span>
+            </div>
+        </header>
+
+        <!-- Promise Cards -->
+        <div class="promises-container">
+            <div class="promise-card">
+                <span class="promise-icon">💝</span>
+                <h3 class="promise-title">Promise of Love</h3>
+                <p class="promise-text">I promise to love you unconditionally, through every sunrise and sunset, through every joy and challenge that life brings our way.</p>
+            </div>
+
+            <div class="promise-card">
+                <span class="promise-icon">🌹</span>
+                <h3 class="promise-title">Promise of Care</h3>
+                <p class="promise-text">I promise to care for you with tenderness, to be there when you need me, and to cherish every moment we share together.</p>
+            </div>
+
+            <div class="promise-card">
+                <span class="promise-icon">✨</span>
+                <h3 class="promise-title">Promise of Support</h3>
+                <p class="promise-text">I promise to support your dreams, encourage your ambitions, and stand by your side as you chase the stars.</p>
+            </div>
+
+            <div class="promise-card">
+                <span class="promise-icon">🎭</span>
+                <h3 class="promise-title">Promise of Laughter</h3>
+                <p class="promise-text">I promise to fill our days with laughter, to find joy in the little things, and to never let a day pass without making you smile.</p>
+            </div>
+
+            <div class="promise-card">
+                <span class="promise-icon">🌟</span>
+                <h3 class="promise-title">Promise of Trust</h3>
+                <p class="promise-text">I promise to be honest and true, to build our relationship on trust, and to always keep my word to you.</p>
+            </div>
+
+            <div class="promise-card">
+                <span class="promise-icon">💫</span>
+                <h3 class="promise-title">Promise of Forever</h3>
+                <p class="promise-text">I promise that my love for you will never fade, that today's promises will last a lifetime, and that together we'll create beautiful memories.</p>
+            </div>
+        </div>
+
+        <!-- Message Section -->
+        <div class="message-section">
+            <h2>A Promise from the Heart</h2>
+            <p>On this special Promise Day, let us celebrate the beautiful commitment of love. A promise is not just words spoken, but a bond sealed with the heart. It's a vow to stand together, to cherish each other, and to build a future filled with love, trust, and endless happiness.</p>
+            <p>Every promise we make today becomes a stepping stone to tomorrow's joy. Let your promises be genuine, your love be true, and your commitment be eternal.</p>
+            <div class="heart-divider">💕 ✨ 💕</div>
+            <button class="cta-button" onclick="showPromiseMessage()">Make Your Promise</button>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="heart-divider">❤️</div>
+            <p>Promises are the threads that weave hearts together</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sparkle effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.95) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1500);
+        }
+
+        // Make promise button action
+        function showPromiseMessage() {
+            const messages = [
+                "Your promise has been sealed with love! 💝",
+                "A beautiful promise for a beautiful soul! ✨",
+                "May your promises always come true! 💕",
+                "Your heart speaks the language of love! 🌹",
+                "This promise will last forever! 💫"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create a custom alert with beautiful styling
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                backdrop-filter: blur(5px);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 10000;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                background: linear-gradient(135deg, #fff1f3, #ffe4e9);
+                padding: 50px;
+                border-radius: 30px;
+                text-align: center;
+                box-shadow: 0 20px 60px rgba(114, 47, 55, 0.3);
+                max-width: 500px;
+                animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            `;
+            
+            modal.innerHTML = `
+                <div style="font-size: 4rem; margin-bottom: 20px;">💖</div>
+                <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: #722f37; margin-bottom: 20px;">${randomMessage}</h3>
+                <button onclick="this.parentElement.parentElement.remove()" style="
+                    padding: 15px 40px;
+                    background: linear-gradient(135deg, #722f37, #d4af37);
+                    color: white;
+                    border: none;
+                    border-radius: 50px;
+                    font-family: 'Cormorant Garamond', serif;
+                    font-size: 1.2rem;
+                    cursor: pointer;
+                    box-shadow: 0 8px 25px rgba(114, 47, 55, 0.3);
+                    transition: all 0.3s ease;
+                " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Close</button>
+            `;
+            
+            overlay.appendChild(modal);
+            document.body.appendChild(overlay);
+            
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes scaleIn {
+                    from { transform: scale(0.5); opacity: 0; }
+                    to { transform: scale(1); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Add card interaction sounds (visual feedback)
+        document.querySelectorAll('.promise-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+    </script>
+</body>
+</html>
